@@ -128,9 +128,8 @@ function univ(v::AbstractVector)
             @text__no_vertical_lines,
             horizontal_line_at_beginning = true,
             horizontal_line_after_column_labels = true,
-            horizontal_line_after_data_rows = true),
-        table_format = TableFormat(;
-            horizontal_line_at_merged_column_labels=false),
+            horizontal_line_after_data_rows = true
+        )
     )
 end
 function univ(df::AbstractDataFrame,s::Union{Symbol,String}; table=true)
