@@ -93,7 +93,7 @@ Computed statistics include `N Total` (number of rows in the input DataArray),
 `P25` (25th percentile), `Median` (median), `P75` (75th percentile), `Max` (maximum),
 `Skewness` (skewness), and `Kurtosis` (kurtosis).
 """
-function univ(v::AbstractVector; table=true)
+function univ(v::AbstractVector)
 
     v2 = collect(skipmissing(v)) # convert(Vector{Float64},v[.!ismissing.(v)])
     if length(v2) < 2
@@ -122,22 +122,17 @@ function univ(v::AbstractVector; table=true)
     ]
 
     #@show output
-    if table
-        pretty_table(output, 
-            column_labels = ["Statistics","","Percentile",""], #[MultiColumn(2, "Statistics", :c), MultiColumn(2, "Percentile", :c)], 
-            table_format = TextTableFormat(;
-                @text__no_vertical_lines,
-                horizontal_line_at_beginning = true,
-                horizontal_line_after_column_labels = true,
-                horizontal_line_after_data_rows = true
-            )
-        )
-        return nothing
-    end
-    return output
+    pretty_table(output, 
+        column_labels = [MultiColumn(2, "Statistics", :c), MultiColumn(2, "Percentile", :c)], 
+        table_format = TextTableFormat(;
+            @text__no_vertical_lines,
+            horizontal_line_at_beginning = true,
+            horizontal_line_after_column_labels = true,
+            horizontal_line_after_data_rows = true)
+    )
 end
 function univ(df::AbstractDataFrame,s::Union{Symbol,String}; table=true)
-    univ(df[!,s]; table=table)
+    univ(df[!,s])
 end
 
 function getdictval(dt::Dict,val)
