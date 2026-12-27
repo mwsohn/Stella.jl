@@ -456,7 +456,7 @@ will be computed. `lower = true` will make the threshold values to go in the low
 julia> df[:agecat] = xtile(df[:age], nq = 3)
 ```
 """
-function xtile(v; nq=4, lower=false)
+function xtile(v; nq=4, lower=true)
     if nq <= 1
         throw(ArgumentError("`nq` should be bigger than 1."))
     end
@@ -624,59 +624,6 @@ function destring!(df::DataFrame,strvars; newvars::Vector{Symbol} = [], force=fa
         end
     end
 end
-
-# function xtile(da::AbstractArray ; nq::Int = 4, lower::Bool = true)
-
-#     if nq == 1
-#         error("`nq` must be greater than 1")
-#     end
-
-#     da2 = collect(skipmissing(da))
-#     if cutoffs == nothing
-# 	    cutoffs = nquantile(da2,nq)
-#     elseif length(cutoffs) == nq - 1
-#         cutoffs = vcat(minimum(da2), cutoffs, maximum(da2))
-#     else
-#         error("`cutoffs` vector length is not consistent with `nq`. It must be 1 greater or 1 less than `nq`.")
-#     end
-
-#     if lower
-#         return [ismissing(x) ? missing : qval_low(x,cutoffs) for x in da2]
-#     else
-#         return [ismissing(x) ? missing : qval_high(x,cutoffs) for x in da2]
-#     end
-# end
-# xtile(df::DataFrame,arg::Symbol; nq::Int = 4, cutoffs::Union{Nothing,AbstractVector} = nothing) = xtile(df[!,arg], nq = nq, cutoffs = cutoffs)
-
-# function qval_high(val::Real,cut::Vector)
-#     cl = length(cut)
-
-#     for i in 2:cl-1
-#         if i == 2 && val < cut[i]
-#             return 1
-#         elseif i == cl-1 && cut[i] <= val
-#             return i
-#         elseif cut[i] <= val < cut[i+1]
-#             return i
-#         end
-#     end
-#     warn("Error - check qval function")
-# end
-
-# function qval_low(val::Real,cut::Vector)
-#     cl = length(cut)
-
-#     for i in 2:cl-1
-#         if i == 2 && val <= cut[i]
-#             return 1
-#         elseif i == cl-1 && cut[i] <= val
-#             return i
-#         elseif cut[i] < val <= cut[i+1]
-#             return i
-#         end
-#     end
-#     warn("Error - check qval function")
-# end
 
 """
 	categorical!(df::AbstractDataFrame,vv::Union{Symbol,Vector{Symbol}})
