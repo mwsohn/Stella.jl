@@ -124,11 +124,15 @@ function univ(v::AbstractVector)
     #@show output
     pretty_table(output, 
         column_labels = [MultiColumn(2, "Statistics", :c), MultiColumn(2, "Percentile", :c)], 
-        table_format = TextTableFormat(;
+        table_format = TableFormat(;
             @text__no_vertical_lines,
             horizontal_line_at_beginning = true,
             horizontal_line_after_column_labels = true,
             horizontal_line_after_data_rows = true
+        ),
+        style = TableStyle(;
+            first_line_merged_column_label=Face(; underline=false),
+            merged_column_label=Face(; underline=false)
         )
     )
 end
