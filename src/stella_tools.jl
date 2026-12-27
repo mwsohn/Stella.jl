@@ -124,7 +124,7 @@ function univ(v::AbstractVector)
     #@show output
     pretty_table(output, 
         column_labels = [MultiColumn(2, "Statistics", :c), MultiColumn(2, "Percentile", :c)], 
-        table_format = TableFormat(;
+        table_format = TextTableFormat(;
             @text__no_vertical_lines,
             horizontal_line_at_beginning = true,
             horizontal_line_after_column_labels = true,
