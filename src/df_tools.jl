@@ -947,8 +947,8 @@ multiple variables created with variable names having `val` as the stem and
 unique values in `stub` as the ending. This function mimics the functionality of the `reshape wide`
 in stata where `id` and `stub` are equivalent to `i` and `j`.
 """
-function dfwide(df::AbstractDataFrame, id, stub::Union{Symbol,String}, val::Vector{Union{Symbol,String}})
-    odf = sort(unique(df[!, [id]]))
+function dfwide(df::AbstractDataFrame, stub::Vector{Union{Symbol,String}}, i::Symbol, j::Symbol)
+    odf = sort(unique(df[!, i]))
     stubvars = sort(unique(df[!, stub]))
 
     for s in stubvars
