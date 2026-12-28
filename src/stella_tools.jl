@@ -144,8 +144,8 @@ function univ(df::AbstractDataFrame,s::Union{Symbol,String}; table=true)
 end
 
 struct UNIVSTATS
-    stats::Vector{Any}
-    percs::Vector{Any}
+    statistics::Vector{Any}
+    percentiless::Vector{Any}
     smallest::Vector{Any}
     largest::Vector{Any}
 end
@@ -153,21 +153,21 @@ end
 function Base.show(io::IO, s::UNIVSTATS)
     pretty_table(io,
         [
-            "N"         s.stats[1]      "Minimum"   s.percs[1];
-            "N Missing" s.stats[2]      "5%"        s.percs[2];
-            "N Used"    s.stats[3]      "10%"       s.percs[3];
-            "Sum"       s.stats[4]      "25%"       s.percs[4];
-            "Mean"      s.stats[5]      "Median"    s.percs[5];
-            "SD"        s.stats[6]      "75%"       s.percs[6];
-            "Var"       s.stats[7]      "90%"       s.percs[7];
-            "Skewness"  s.stats[8]      "95%"       s.percs[8];
-            "Kurtosis"  s.stats[9]      "Maximum"   s.percs[9];
-            "Smallest"  ""              "Largest"   "";
-            1           s.smallest[1]   1           s.largest[1];
-            2           s.smallest[2]   2           s.largest[2];
-            3           s.smallest[3]   3           s.largest[3];
-            4           s.smallest[4]   4           s.largest[4];
-            5           s.smallest[5]   5           s.largest[5];
+            "N"         s.statistics[1]      "Minimum"   s.percentiles[1];
+            "N Missing" s.statistics[2]      "5%"        s.percentiles[2];
+            "N Used"    s.statistics[3]      "10%"       s.percentiles[3];
+            "Sum"       s.statistics[4]      "25%"       s.percentiles[4];
+            "Mean"      s.statistics[5]      "Median"    s.percentiles[5];
+            "SD"        s.statistics[6]      "75%"       s.percentiles[6];
+            "Var"       s.statistics[7]      "90%"       s.percentiles[7];
+            "Skewness"  s.statistic[8]       "95%"       s.percentiles[8];
+            "Kurtosis"  s.statistics[9]      "Maximum"   s.percentiles[9];
+            "Smallest"  ""                   "Largest"   "";
+            1           s.smallest[1]        1           s.largest[1];
+            2           s.smallest[2]        2           s.largest[2];
+            3           s.smallest[3]        3           s.largest[3];
+            4           s.smallest[4]        4           s.largest[4];
+            5           s.smallest[5]        5           s.largest[5];
         ],  
         column_labels = ["Statistics", "", "Percentile", ""], 
         table_format = TextTableFormat(;
