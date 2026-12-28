@@ -103,25 +103,73 @@ function univ(v::AbstractVector)
     S = smallest(v2)
     L = largest(v2)
 
+    stats = Any[size(v, 1), (size(v, 1)-size(v2, 1)), size(v2,1), sum(v2), mean(v2), sqrt(var(v2)),
+        skewness(v2), kurtosis(v2)]
+    percs = Any[minimum(v2), quantile(v2, 0.05), quantile(v2, 0.1), quantile(v2, 0.25), quantile(v2, 0.5),
+        quantile(v2, 0.75), quantile(v2, 0.9), quantile(v2, 0.95),maximum(v2)]
+
+    return UNIVSTATS(stats, percs, S, L)
+
+    # output = [
+    #     "N"           size(v,1)                    "Minimum"               minimum(v2);
+    #     "N Missing"   (size(v,1) - size(v2,1))     "5%"                    quantile(v2,0.05);
+    #     "N Used"      size(v2,1)                   "10%"                   quantile(v2,0.1)
+    #     "Sum"         sum(v2)                      "25%"                   quantile(v2, 0.25);
+    #     "Mean"        mean(v2)                     "Median"                quantile(v2,0.5);
+    #     "SD"          sqrt(var(v2))                "75%"                   quantile(v2, 0.75)
+    #     "Var"         var(v2)                      "90%"                   quantile(v2, 0.9)
+    #     "Skewness"    skewness(v2)                 "95%"                   quantile(v2,0.95);
+    #     "Kurtosis"    kurtosis(v2)                 "Maximum"               maximum(v2);
+    #     "Smallest"    ""                           "Largest"               "";
+    #     1             S[1]                         1                       L[1];
+    #     2             S[2]                         2                       L[2];
+    #     3             S[3]                         3                       L[3];
+    #     4             S[4]                         4                       L[4];
+    #     5             S[5]                         5                       L[5];
+    # ]
+
+    # #@show output
+    # pretty_table(output, 
+    #     column_labels = ["Statistics", "", "Percentile", ""], 
+    #     table_format = TextTableFormat(;
+    #         @text__no_vertical_lines,
+    #         horizontal_line_at_beginning = true,
+    #         horizontal_line_after_column_labels = true,
+    #         horizontal_line_after_data_rows = true
+    #     )
+    # )
+end
+function univ(df::AbstractDataFrame,s::Union{Symbol,String}; table=true)
+    univ(df[!,s])
+end
+
+struct UNIVSTATS
+    stats::Vector{Any}
+    percs::Vector{Any}
+    smallest::Vector{Any}
+    largest::Vector{Any}
+end
+
+function Base.show(io::IO, s::UNIVSTATS)
+
     output = [
-        "N"           size(v,1)                    "Minimum"               minimum(v2);
-        "N Missing"   (size(v,1) - size(v2,1))     "5%"                    quantile(v2,0.05);
-        "N Used"      size(v2,1)                   "10%"                   quantile(v2,0.1)
-        "Sum"         sum(v2)                      "25%"                   quantile(v2, 0.25);
-        "Mean"        mean(v2)                     "Median"                quantile(v2,0.5);
-        "SD"          sqrt(var(v2))                "75%"                   quantile(v2, 0.75)
-        "Var"         var(v2)                      "90%"                   quantile(v2, 0.9)
-        "Skewness"    skewness(v2)                 "95%"                   quantile(v2,0.95);
-        "Kurtosis"    kurtosis(v2)                 "Maximum"               maximum(v2);
-        "Smallest"    ""                           "Largest"               "";
-        1             S[1]                         1                       L[1];
-        2             S[2]                         2                       L[2];
-        3             S[3]                         3                       L[3];
-        4             S[4]                         4                       L[4];
-        5             S[5]                         5                       L[5];
+        "N"         s.stats[1]      "Minimum"   s.percs[1];
+        "N Missing" s.stats[2]      "5%"        s.percs[2];
+        "N Used"    s.stats[3]      "10%"       s.percs[3];
+        "Sum"       s.stats[4]      "25%"       s.percs[4];
+        "Mean"      s.stats[5]      "Median"    s.percs[5];
+        "SD"        s.stats[6]      "75%"       s.percs[6];
+        "Var"       s.stats[7]      "90%"       s.percs[7];
+        "Skewness"  s.stats[8]      "95%"       s.percs[8];
+        "Kurtosis"  s.stats[9]      "Maximum"   s.percs[9];
+        "Smallest"  ""              "Largest"   "";
+        1           s.smallest[1]   1           s.largest[1];
+        2           s.smallest[2]   2           s.largest[2];
+        3           s.smallest[3]   3           s.largest[3];
+        4           s.smallest[4]   4           s.largest[4];
+        5           s.smallest[5]   5           s.largest[5];
     ]
 
-    #@show output
     pretty_table(output, 
         column_labels = ["Statistics", "", "Percentile", ""], 
         table_format = TextTableFormat(;
@@ -131,9 +179,7 @@ function univ(v::AbstractVector)
             horizontal_line_after_data_rows = true
         )
     )
-end
-function univ(df::AbstractDataFrame,s::Union{Symbol,String}; table=true)
-    univ(df[!,s])
+
 end
 
 function getdictval(dt::Dict,val)
