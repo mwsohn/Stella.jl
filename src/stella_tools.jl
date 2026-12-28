@@ -103,7 +103,7 @@ function univ(v::AbstractVector)
     S = smallest(v2)
     L = largest(v2)
 
-    stats = Any[size(v, 1), (size(v, 1)-size(v2, 1)), size(v2,1), sum(v2), mean(v2), sqrt(var(v2)),
+    stats = Any[size(v, 1), (size(v, 1)-size(v2, 1)), size(v2,1), sum(v2), mean(v2), sqrt(var(v2)),var(v2),
         skewness(v2), kurtosis(v2)]
     percs = Any[minimum(v2), quantile(v2, 0.05), quantile(v2, 0.1), quantile(v2, 0.25), quantile(v2, 0.5),
         quantile(v2, 0.75), quantile(v2, 0.9), quantile(v2, 0.95),maximum(v2)]
