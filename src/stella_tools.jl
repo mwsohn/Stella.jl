@@ -160,7 +160,7 @@ function Base.show(io::IO, s::UNIVSTATS)
             "Mean"      s.statistics[5]      "Median"    s.percentiles[5];
             "SD"        s.statistics[6]      "75%"       s.percentiles[6];
             "Var"       s.statistics[7]      "90%"       s.percentiles[7];
-            "Skewness"  s.statistic[8]       "95%"       s.percentiles[8];
+            "Skewness"  s.statistics[8]       "95%"      s.percentiles[8];
             "Kurtosis"  s.statistics[9]      "Maximum"   s.percentiles[9];
             "Smallest"  ""                   "Largest"   "";
             1           s.smallest[1]        1           s.largest[1];
