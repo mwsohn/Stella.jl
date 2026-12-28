@@ -145,7 +145,7 @@ end
 
 struct UNIVSTATS
     statistics::Vector{Any}
-    percentiless::Vector{Any}
+    percentiles::Vector{Any}
     smallest::Vector{Any}
     largest::Vector{Any}
 end
